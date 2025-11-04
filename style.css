@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap'); /* Nova fonte para um toque retrô/pixelado */
+
+:root {
+    /* Cores Vaporwave/Retrofuturista */
+    --cor-de-fundo: #E0F7FA; /* Azul pastel muito claro */
+    --rosa-neon: #FF6AC1; 
+    --azul-claro: #00BCD4; 
+    --roxo-gradiente: #8200FF; 
+    --branco: #212121; /* Texto escuro */
+    
+    --botao-ativo: #D1C4E9; /* Roxo claro */
+    --botao-inativo: rgba(160, 100, 200, 0.2); /* Roxo transparente */
+    --texto-fundo: rgba(255, 255, 255, 0.9); /* Fundo da aba quase branco */
+}
+
+body {
+    background-color: var(--cor-de-fundo);
+    color: var(--branco);
+    font-family: 'Chakra Petch', sans-serif;
+    /* Efeito sutil de background */
+    background: linear-gradient(135deg, var(--cor-de-fundo) 0%, #B3E5FC 100%);
+}
+
+
+.conteudo-principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 1000px; /* Mais estreito */
+    width: 90%; /* Ajuste para mobile */
+    margin: 3em auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Sombra suave */
+    border-radius: 20px;
+}
+
+.titulo-principal {
+    text-align: center; /* Centralizado */
+    width: 100%;
+    font-size: 38px;
+    padding-bottom: 0.5em;
+    font-family: 'VT323', monospace; /* Fonte retro no título */
+    color: var(--roxo-gradiente);
+    text-shadow: 2px 2px var(--rosa-neon); /* Sombra neon */
+}
+
+.titulo-principal span {
+    color: var(--azul-claro);
+}
+
+/* --- Botões de Abas (Destinos) --- */
+.botao {
+    font-family: 'Chakra Petch', sans-serif;
+    background-color: var(--botao-inativo);
+    color: var(--branco);
+    display: flex;
+    justify-content: center;
+    padding: 0.8em;
+    font-size: 1.1em;
+    align-items: center;
+    width: 100%;
+    
+    /* Linhas neon */
+    border-bottom: 3px solid var(--rosa-neon); 
+    border-left: 1px solid var(--azul-claro);
+    border-right: 1px solid var(--azul-claro);
+    border-top: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.botao:hover:not(.ativo) {
+    background-color: rgba(255, 106, 193, 0.3); /* Hover rosa suave */
+}
+
+.botao:first-child {
+    border-radius: 15px 15px 0 0;
+}
+
+.botoes {
+    display: block;
+    width: 100%;
+}
+
+.botao.ativo {
+    background: linear-gradient(90deg, var(--rosa-neon), var(--azul-claro)); /* Gradiente na aba ativa */
+    color: var(--texto-fundo); /* Texto branco */
+    font-weight: 700;
+    border-bottom: 3px solid var(--roxo-gradiente); 
+    box-shadow: 0 0 15px rgba(255, 106, 193, 0.7); /* Brilho neon */
+}
+
+/* --- Conteúdo da Aba --- */
+.abas-textos {
+    background-color: var(--texto-fundo);
+    padding: 30px;
+    border-radius: 0 0 15px 15px;
+    width: 100%;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+    color: #444; /* Cor de texto mais escura para melhor contraste no fundo claro */
+}
+
+.aba-conteudo.ativo {
+    display: block;
+}
+
+.aba-conteudo {
+    display: none;
+}
+
+.aba-conteudo-titulo-principal {
+    font-size: 26px;
+    text-align: left;
+    color: var(--roxo-gradiente);
+    margin-bottom: 0.5em;
+}
+
+.aba-conteudo-titulo-secundario {
+    text-align: left;
+    color: var(--azul-claro);
+    text-transform: uppercase;
+    font-size: 1em;
+    margin-bottom: 1em;
+}
+
+/* --- Itens de Mídia (antigo contador) --- */
+.ficha-tecnica, .sinopse {
+    font-size: 1em;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.ficha-tecnica li {
+    list-style: none;
+    padding-left: 0;
+    border-left: 3px solid var(--rosa-neon); /* Linha decorativa */
+    padding-left: 10px;
+    margin-bottom: 5px;
+}
+
+.review-nota {
+    font-weight: 700;
+    color: var(--rosa-neon);
+}
+
+
+/* --- Responsividade (Desktop) --- */
+@media screen and (min-width: 768px) {
+    .botoes {
+        display: flex;
+    }
+
+    .botao {
+        border-radius: 0; /* Remove a borda no meio */
+    }
+
+    .botao:first-child {
+        border-radius: 15px 0 0 0;
+    }
+
+    .botao:last-child {
+        border-radius: 0 15px 0 0;
+    }
+
+    .titulo-principal {
+        padding-top: 1em;
+    }
+}
